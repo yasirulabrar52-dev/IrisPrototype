@@ -33,7 +33,7 @@ footer{text-align:center;color:#597986;font-size:9px;letter-spacing:1px;padding:
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">I</div><div><h1>IRIS</h1><div class="sub">INTELLIGENT SYSTEM · V1.0</div></div></div><div class="status"><span class="dot" id="dot"></span><span id="sysstatus">STANDBY</span></div></header>
+<header><div class="brand"><div class="logo">I</div><div><h1>IRIS</h1><div class="sub">INTELLIGENT SYSTEM · V1.1</div></div></div><div class="status"><span class="dot" id="dot"></span><span id="sysstatus">STANDBY</span></div></header>
 <main>
 <section class="hero">
  <div class="orb"><div class="iris-eye">◉</div></div>
@@ -44,11 +44,11 @@ footer{text-align:center;color:#597986;font-size:9px;letter-spacing:1px;padding:
  <div class="card"><h3>SYSTEM STATUS</h3><div class="value" id="state">Menunggu aktivasi</div><div class="small">Mobile core · Browser mode</div></div>
  <div class="card"><h3>VOICE MODULE</h3><div class="value" id="voiceState">Female voice · Ready</div><div class="small">Dukungan suara bergantung browser/perangkat</div></div>
  <div class="card full"><h3>VISION MODULE · CAMERA</h3><video id="camera" autoplay playsinline></video><div class="small" id="cameraHint">Kamera belum diaktifkan. Tekan tombol untuk memberikan izin kamera.</div><div class="actions" style="margin-top:10px"><button id="camOn">OPEN CAMERA</button><button id="camOff">CLOSE CAMERA</button></div></div>
- <div class="card full"><h3>AI COMMUNICATION</h3><div id="chatlog" aria-live="polite"><p class="msg ai"><b>IRIS:</b> Sistem siap. Aktifkan IRIS untuk memulai.</p></div><div class="chatrow"><input id="chatInput" placeholder="Ketik pesan untuk IRIS..." autocomplete="off"><button id="send">SEND</button></div><div class="actions" style="margin-top:9px"><button id="listen">🎙 SPEAK</button><button id="repeat">🔊 REPEAT</button></div><p class="small">Prototype lokal: chat belum terhubung ke AI cloud. Pengenalan suara dan kamera diproses oleh fitur browser; jangan arahkan kamera ke orang tanpa izin.</p></div>
+ <div class="card full"><h3>AI COMMUNICATION</h3><div id="chatlog" aria-live="polite"><p class="msg ai"><b>IRIS:</b> Sistem siap. Aktifkan IRIS untuk memulai.</p></div><div class="chatrow"><input id="chatInput" placeholder="Ketik pesan untuk IRIS..." autocomplete="off"><button id="send">SEND</button></div><div class="actions" style="margin-top:9px"><button id="listen">🎙 SPEAK</button><button id="repeat">🔊 REPEAT</button></div><p class="small" id="chatStatus">AI cloud: memeriksa koneksi. Pengenalan suara dan kamera diproses oleh browser; jangan arahkan kamera ke orang tanpa izin.</p></div>
  <div class="card"><h3>CONNECTION</h3><div class="value" id="net">Checking...</div><div class="small">Internet browser</div></div>
  <div class="card"><h3>LOCAL TIME</h3><div class="value" id="clock">--:--:--</div><div class="small" id="date"></div></div>
 </section>
-<footer>IRIS MOBILE PROTOTYPE · PERSONAL EXPERIMENT · V1.0</footer>
+<footer>IRIS MOBILE PROTOTYPE · PERSONAL EXPERIMENT · V1.1</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -66,10 +66,51 @@ function reply(input){const q=input.toLowerCase();let a;
  lastReply=a;addMsg('IRIS',a);if(active)speak(a);
 }
 $('activate').onclick=()=>{active=!active;$('greeting').textContent=active?'IRIS ONLINE':'SYSTEM STANDBY';$('state').textContent=active?'Sistem aktif':'Menunggu aktivasi';$('sysstatus').textContent=active?'ONLINE':'STANDBY';$('dot').style.background=active?'#39e89a':'#f0b84b';$('activate').textContent=active?'DEACTIVATE IRIS':'ACTIVATE IRIS';if(active){addMsg('IRIS','Sistem berhasil diaktifkan. Selamat datang.');speak('IRIS online. Selamat datang.');}else{speechSynthesis?.cancel();addMsg('IRIS','Sistem masuk mode standby.');}};
-$('send').onclick=()=>{const v=$('chatInput').value.trim();if(!v)return;addMsg('YOU',v);$('chatInput').value='';reply(v);};
-$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click();});
+// AI CLOUD: pesan dikirim ke Vercel serverless function /api/chat.
+const chatHistory=[];
+let sending=false;
+async function sendToAI(){
+ const input=$('chatInput');
+ const send=$('send');
+ const message=input.value.trim();
+ if(!message||sending)return;
+ addMsg('YOU',message);
+ input.value='';
+ sending=true;
+ send.disabled=true;
+ send.textContent='...';
+ $('chatStatus').textContent='Menghubungkan ke AI Brain...';
+ try{
+  const response=await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({message,history:chatHistory.slice(-12)})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||data.message||('HTTP '+response.status));
+  const answer=data.reply||data.response||data.output||data.message;
+  if(typeof answer!=='string'||!answer.trim())throw new Error('Server tidak mengirim balasan yang valid.');
+  chatHistory.push({role:'user',content:message},{role:'assistant',content:answer});
+  lastReply=answer;
+  addMsg('IRIS',answer);
+  $('chatStatus').textContent='AI Brain terhubung · Balasan diterima.';
+  if(active)speak(answer);
+ }catch(error){
+  const messageText='AI belum bisa menjawab: '+error.message+'. Periksa API key, billing/kuota OpenAI, dan log Vercel.';
+  lastReply=messageText;
+  addMsg('IRIS',messageText);
+  $('chatStatus').textContent='Koneksi AI gagal. Coba lagi setelah konfigurasi diperiksa.';
+ }finally{
+  sending=false;
+  send.disabled=false;
+  send.textContent='SEND';
+  input.focus();
+ }
+}
+$('send').onclick=sendToAI;
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendToAI();});
 $('repeat').onclick=()=>speak(lastReply);
-$('listen').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addMsg('IRIS','Pengenalan suara tidak tersedia di browser ini. Coba Chrome terbaru.');return;}const r=new SR();r.lang='id-ID';r.interimResults=false;r.onstart=()=>$('voiceState').textContent='Listening...';r.onresult=e=>{const t=e.results[0][0].transcript;addMsg('YOU',t);reply(t);};r.onerror=()=>{$('voiceState').textContent='Voice module · Ready';addMsg('IRIS','Mikrofon tidak dapat digunakan. Periksa izin browser.');};r.onend=()=>$('voiceState').textContent='Female voice · Ready';r.start();};
+$('listen').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addMsg('IRIS','Pengenalan suara tidak tersedia di browser ini. Coba Chrome terbaru.');return;}const r=new SR();r.lang='id-ID';r.interimResults=false;r.onstart=()=>$('voiceState').textContent='Listening...';r.onresult=e=>{const t=e.results[0][0].transcript;$('chatInput').value=t;sendToAI();};r.onerror=()=>{$('voiceState').textContent='Voice module · Ready';addMsg('IRIS','Mikrofon tidak dapat digunakan. Periksa izin browser.');};r.onend=()=>$('voiceState').textContent='Female voice · Ready';r.start();};
 $('camOn').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Kamera memerlukan HTTPS atau localhost.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('camera').srcObject=stream;$('camera').style.display='block';$('cameraHint').textContent='Kamera aktif. Video hanya ditampilkan di perangkat ini; belum dianalisis AI.';}catch(e){$('cameraHint').textContent='Kamera gagal dibuka: '+e.message+' Pastikan situs memakai HTTPS dan izin kamera diberikan.';}};
 $('camOff').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('camera').srcObject=null;$('camera').style.display='none';$('cameraHint').textContent='Kamera dimatikan.';};
 function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('id-ID');$('date').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('net').textContent=navigator.onLine?'ONLINE':'OFFLINE';}
