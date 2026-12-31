@@ -1,0 +1,9 @@
+{
+  "name": "IRIS Mobile Prototype",
+  "short_name": "IRIS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#06121b",
+  "theme_color": "#07131c",
+  "description": "IRIS Mobile V1.0 prototype"
+}
