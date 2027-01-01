@@ -2,81 +2,96 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06151c">
-<title>IRIS — Offline Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07131c">
+<title>IRIS | Mobile System</title>
+<link rel="manifest" href="manifest.json">
 <style>
-:root{color-scheme:dark;--bg:#06151c;--panel:#0b2029;--line:#164453;--cyan:#48e6ee;--muted:#8baeb8;--white:#e8fbff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#123c49 0,transparent 55%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{width:min(900px,100%);margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 18px}
-.brand{font-size:30px;letter-spacing:8px;font-weight:800;color:var(--cyan);text-shadow:0 0 20px #48e6ee55}.ver{color:var(--muted);font-size:11px;letter-spacing:2px}
-.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin:18px 0}.dot{width:8px;height:8px;border-radius:50%;background:#5cf3a5;box-shadow:0 0 12px #5cf3a5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{background:linear-gradient(145deg,#0c2630dd,#081820);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 8px 30px #0003}.panel h2{font-size:12px;letter-spacing:2px;color:var(--cyan);margin:0 0 12px}.clock{font-size:28px;font-weight:650}.sub{font-size:12px;color:var(--muted);margin-top:4px}
-.chat{margin-top:14px}.messages{height:310px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}.msg{max-width:88%;padding:11px 13px;border-radius:13px;line-height:1.45;white-space:pre-wrap}.iris{align-self:flex-start;background:#102e39;border:1px solid #1a5260}.you{align-self:flex-end;background:#123c47;border:1px solid #237080}.who{display:block;font-size:10px;letter-spacing:1.5px;color:var(--cyan);margin-bottom:4px}
-.entry{display:flex;gap:8px;margin-top:10px}.entry input{min-width:0;flex:1;background:#06151c;border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--white);font:inherit;outline:none}.entry input:focus{border-color:var(--cyan)}
-button{border:1px solid #287181;background:#103541;color:var(--cyan);border-radius:10px;padding:11px 14px;font-weight:650;cursor:pointer}button.primary{background:var(--cyan);color:#032027;border-color:var(--cyan)}button:active{transform:scale(.97)}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tools button{font-size:12px}
-.camera{width:100%;border-radius:10px;background:#02090c;max-height:220px;object-fit:cover;display:none}.hint{color:var(--muted);font-size:12px;line-height:1.5}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.messages{height:300px}.brand{font-size:26px}}
+:root{--bg:#06121b;--panel:#0b202c;--panel2:#102b39;--cyan:#36e5f2;--blue:#168fbd;--red:#f04b55;--text:#e9fbff;--muted:#8daab6;--line:#1d4555}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#123b50 0,#071722 45%,#030a10 100%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:18px 18px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b4656;background:#06131dcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:38px;height:38px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:900;box-shadow:0 0 18px #36e5f244}
+h1{font-size:20px;letter-spacing:4px;margin:0}.sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.status{font-size:10px;color:var(--cyan);letter-spacing:1px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f0b84b;margin-right:6px;box-shadow:0 0 8px currentColor}
+main{max-width:760px;margin:auto;padding:16px 14px 40px}.hero{text-align:center;padding:20px 10px 22px}
+.orb{width:142px;height:142px;margin:0 auto 16px;border-radius:50%;border:1px solid #36e5f277;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#1b6476 0,#0c2d3b 45%,#07151f 70%);box-shadow:0 0 30px #19d7ee22,inset 0 0 30px #19d7ee22}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #36e5f277;border-radius:50%;inset:-9px;animation:spin 12s linear infinite;border-top-color:var(--cyan)}
+.orb:after{inset:8px;border-style:dashed;animation-direction:reverse;animation-duration:18s}
+@keyframes spin{to{transform:rotate(360deg)}}.iris-eye{font-size:44px;color:var(--cyan);text-shadow:0 0 18px var(--cyan)}
+.hero h2{letter-spacing:3px;font-size:17px;margin:8px 0}.hero p{font-size:12px;color:var(--muted);margin:0}
+button{border:1px solid var(--cyan);background:#0b3545;color:var(--text);padding:12px 14px;border-radius:10px;font-weight:700;letter-spacing:1px;cursor:pointer}
+button:active{transform:scale(.98)}button.primary{background:linear-gradient(120deg,#087e9b,#10506b);box-shadow:0 0 20px #1ad9ed22}
+.activate{margin-top:18px;min-width:190px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(145deg,#102b39dd,#081923ee);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card h3{font-size:11px;letter-spacing:1.5px;color:var(--cyan);margin:0 0 10px}.value{font-size:13px;color:var(--text)}.small{font-size:10px;color:var(--muted);line-height:1.5}
+.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:10px;flex:1}
+#camera{width:100%;background:#02080c;border-radius:10px;max-height:270px;object-fit:cover;display:none}
+#chatlog{height:180px;overflow:auto;background:#041018;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;line-height:1.5;margin-bottom:9px}
+.msg{margin:0 0 9px}.me{color:#fff}.ai{color:var(--cyan)}.chatrow{display:flex;gap:7px}.chatrow input{min-width:0;flex:1;background:#06141e;border:1px solid var(--line);border-radius:9px;padding:12px;color:white}
+footer{text-align:center;color:#597986;font-size:9px;letter-spacing:1px;padding:22px 0}
+@media(max-width:390px){.grid{gap:8px}.card{padding:11px}.orb{width:128px;height:128px}}
 </style>
 </head>
 <body>
+<header><div class="brand"><div class="logo">I</div><div><h1>IRIS</h1><div class="sub">INTELLIGENT SYSTEM · V1.2</div></div></div><div class="status"><span class="dot" id="dot"></span><span id="sysstatus">STANDBY</span></div></header>
 <main>
- <header class="top"><div class="brand">IRIS</div><div class="ver">PERSONAL ASSISTANT · V1.2</div></header>
- <div class="status"><span class="dot"></span><span id="systemStatus">SYSTEM ONLINE · OFFLINE MODE</span></div>
- <section class="grid">
-  <div class="panel"><h2>SYSTEM TIME</h2><div class="clock" id="clock">--:--:--</div><div class="sub" id="date"></div></div>
-  <div class="panel"><h2>VOICE MODULE</h2><div class="clock" style="font-size:18px">Ready to listen</div><div class="sub">Suara dan percakapan diproses langsung di perangkat.</div><div class="tools"><button id="voiceBtn">🎙 Mulai bicara</button><button id="repeatBtn">🔊 Ulangi jawaban</button></div></div>
- </section>
- <section class="panel chat">
-  <h2>IRIS COMMUNICATION</h2>
-  <div class="messages" id="messages" aria-live="polite"><div class="msg iris"><span class="who">IRIS</span>Halo! Aku IRIS. Aku siap menemanimu secara offline. Coba sapa aku 😊</div></div>
-  <form class="entry" id="chatForm"><input id="userInput" autocomplete="off" placeholder="Tulis pesan untuk IRIS..." aria-label="Pesan"><button class="primary" type="submit">Kirim</button></form>
-  <div class="tools"><button type="button" id="clearBtn">Bersihkan chat</button><button type="button" id="cameraBtn">📷 Buka kamera</button></div>
-  <p class="hint">IRIS V1.2 menggunakan pola percakapan lokal. Tidak membutuhkan API, kuota, atau koneksi internet untuk membalas pesan teks.</p>
-  <video class="camera" id="camera" autoplay playsinline></video>
- </section>
+<section class="hero">
+ <div class="orb"><div class="iris-eye">◉</div></div>
+ <h2 id="greeting">SYSTEM STANDBY</h2><p>INTELLIGENT REAL-TIME INTERACTIVE SYSTEM</p>
+ <button class="primary activate" id="activate">ACTIVATE IRIS</button>
+</section>
+<section class="grid">
+ <div class="card"><h3>SYSTEM STATUS</h3><div class="value" id="state">Menunggu aktivasi</div><div class="small">Mobile core · Browser mode</div></div>
+ <div class="card"><h3>VOICE MODULE</h3><div class="value" id="voiceState">Female voice · Ready</div><div class="small">Dukungan suara bergantung browser/perangkat</div></div>
+ <div class="card full"><h3>VISION MODULE · CAMERA</h3><video id="camera" autoplay playsinline></video><div class="small" id="cameraHint">Kamera belum diaktifkan. Tekan tombol untuk memberikan izin kamera.</div><div class="actions" style="margin-top:10px"><button id="camOn">OPEN CAMERA</button><button id="camOff">CLOSE CAMERA</button></div></div>
+ <div class="card full"><h3>AI COMMUNICATION</h3><div id="chatlog" aria-live="polite"><p class="msg ai"><b>IRIS:</b> Sistem siap. Aktifkan IRIS untuk memulai.</p></div><div class="chatrow"><input id="chatInput" placeholder="Ketik pesan untuk IRIS..." autocomplete="off"><button id="send">SEND</button></div><div class="actions" style="margin-top:9px"><button id="listen">🎙 SPEAK</button><button id="repeat">🔊 REPEAT</button></div><p class="small" id="chatStatus">Offline assistant: siap digunakan tanpa API.
+Percakapan teks diproses secara lokal; kamera dan suara mengikuti izin browser.</p></div>
+ <div class="card"><h3>CONNECTION</h3><div class="value" id="net">Checking...</div><div class="small">Internet browser</div></div>
+ <div class="card"><h3>LOCAL TIME</h3><div class="value" id="clock">--:--:--</div><div class="small" id="date"></div></div>
+</section>
+<footer>IRIS MOBILE PROTOTYPE · PERSONAL EXPERIMENT · V1.2</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let lastReply="Halo! Aku IRIS. Aku siap menemanimu secara offline.";
-let rememberedName="";
-let cameraStream=null;
-const pick=list=>list[Math.floor(Math.random()*list.length)];
-function addMsg(who,msg){const el=document.createElement("div");el.className="msg "+(who==="KAMU"?"you":"iris");const label=document.createElement("span");label.className="who";label.textContent=who;const body=document.createElement("span");body.textContent=msg;el.append(label,body);$("messages").appendChild(el);$("messages").scrollTop=$("messages").scrollHeight}
-function speak(text){if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="id-ID";u.rate=1;u.pitch=1;window.speechSynthesis.speak(u)}
-function localReply(input){
- const q=input.toLowerCase().trim().replace(/[?!.,]/g," ");
- let a;
- const nameMatch=input.match(/(?:nama aku|namaku|aku bernama|panggil aku)\s+([a-zA-ZÀ-ÿ'-]+)/i);
- if(nameMatch){rememberedName=nameMatch[1];a=`Senang kenal denganmu, ${rememberedName}! Aku akan mengingat nama itu selama halaman ini terbuka.`}
- else if(/\b(halo|hai|hello|hi|hei)\b/.test(q))a=pick([`Halo${rememberedName?", "+rememberedName:""}! Kabarku baik-baik saja. Senang kamu datang. Ada cerita apa hari ini?`,`Hai! Aku baik, terima kasih sudah menyapa. Kamu sendiri bagaimana? 😊`,`Halo! IRIS siap menemanimu. Mau ngobrol atau butuh bantuan?`]);
- else if(/gimana kabar|apa kabar|kabarmu/.test(q))a=pick(["Kabarku baik-baik saja! Terima kasih sudah bertanya. Kalau kamu bagaimana hari ini?","Aku dalam kondisi prima dan siap menemanimu. Semoga harimu juga menyenangkan! 😊"]);
- else if(/siapa kamu|kamu siapa|tentang kamu/.test(q))a="Aku IRIS, asisten virtual lokal yang berjalan langsung di halaman ini. Aku bisa ngobrol ringan, menjawab beberapa pertanyaan sederhana, memberi tahu waktu, dan menggunakan fitur suara. Aku tidak memakai AI cloud.";
- else if(/nama aku siapa|siapa namaku|ingat nama/.test(q))a=rememberedName?`Namamu ${rememberedName}. Aku mengingatnya selama sesi ini.`:"Kamu belum memberi tahu namamu. Coba bilang: namaku [nama].";
- else if(/jam berapa|pukul berapa|waktu sekarang/.test(q))a=`Sekarang pukul ${new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})}.`;
- else if(/tanggal berapa|hari apa|tanggal sekarang/.test(q))a=`Hari ini ${new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}.`;
- else if(/sedih|lagi sedih|bad mood|galau/.test(q))a=pick(["Aku ikut prihatin kamu sedang merasa begitu. Kalau mau, ceritakan pelan-pelan. Aku akan menemanimu.","Tidak apa-apa kalau hari ini terasa berat. Kamu tidak harus menyelesaikan semuanya sekaligus."]);
- else if(/senang|bahagia|happy/.test(q))a="Wah, aku ikut senang mendengarnya! Semoga hal baik itu terus berlanjut ✨";
- else if(/capek|lelah|pusing/.test(q))a="Sepertinya kamu butuh jeda sebentar. Coba istirahat, minum air, dan tarik napas pelan-pelan, ya.";
- else if(/terima kasih|makasih|thanks/.test(q))a=pick(["Sama-sama! Senang bisa membantu. 😊","Dengan senang hati! Aku di sini kalau kamu butuh teman ngobrol."]);
- else if(/maaf|sorry/.test(q))a="Tidak apa-apa, kok. Kita baik-baik saja. 😊";
- else if(/lelucon|joke|tebak tebakan|humor/.test(q))a="Kenapa komputer suka kedinginan? Karena kebanyakan Windows! 😄";
- else if(/apa yang bisa kamu lakukan|bisa apa|fitur kamu|bantuan|help/.test(q))a="Aku bisa ngobrol ringan, merespons sapaan, mengingat nama selama sesi ini, memberi tahu waktu dan tanggal, membacakan jawaban, serta membuka kamera jika kamu memberi izin. Aku bekerja offline dengan aturan sederhana.";
- else if(/kamera|foto/.test(q))a="Kamu bisa menekan tombol Buka kamera di bawah chat. Browser akan meminta izin kamera terlebih dahulu.";
- else if(/cuaca|berita|internet|google|youtube/.test(q))a="Untuk informasi langsung seperti cuaca atau berita terbaru, aku perlu koneksi internet. Versi ini memang dirancang bekerja offline.";
- else if(/kamu pintar|hebat|keren/.test(q))a="Terima kasih! Aku masih versi prototype, tapi aku akan berusaha membantu sebaik mungkin. ✨";
- else if(/selamat pagi/.test(q))a="Selamat pagi! Semoga harimu dimulai dengan semangat yang baik. ☀️";
- else if(/selamat malam/.test(q))a="Selamat malam! Semoga kamu bisa beristirahat dengan nyaman. 🌙";
- else if(/selamat siang/.test(q))a="Selamat siang! Jangan lupa istirahat dan minum air, ya.";
- else a="Aku belum punya pola jawaban untuk pertanyaan itu. Aku masih asisten offline sederhana, jadi coba tanyakan tentang kabar, nama, waktu, tanggal, fitur IRIS, atau obrolan ringan.";
- lastReply=a;return a;
+let active=false,stream=null,lastReply="Halo! Aku IRIS. Sistem prototype sudah aktif.",rememberedName="";
+function addMsg(who,msg){const p=document.createElement('p');p.className='msg '+(who==='IRIS'?'ai':'me');const b=document.createElement('b');b.textContent=who+': ';p.append(b,document.createTextNode(msg));$('chatlog').appendChild(p);$('chatlog').scrollTop=$('chatlog').scrollHeight;}
+function speak(text){if(!('speechSynthesis'in window)){$('voiceState').textContent='Text-to-speech tidak didukung';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';u.rate=1;const voices=speechSynthesis.getVoices();const female=voices.find(v=>/female|woman|google.*bahasa|indonesia/i.test(v.name+' '+v.lang));if(female)u.voice=female;speechSynthesis.speak(u);}
+function reply(input){
+ const q=input.toLowerCase().trim();let a;
+ const nm=input.match(/(?:nama aku|namaku|aku bernama|panggil aku)\s+([a-zA-ZÀ-ÿ'-]+)/i);
+ if(nm){rememberedName=nm[1];a='Senang kenal denganmu, '+rememberedName+'! Aku akan mengingat namamu selama sesi ini.';}
+ else if(/halo|hai|hello|hi|hei/.test(q))a=['Halo! Kabarku baik-baik saja. Senang kamu menyapaku. Ada yang bisa kubantu?','Hai! Aku baik, terima kasih sudah bertanya. Kamu sendiri bagaimana hari ini? 😊','Halo! IRIS siap menemanimu. Mau ngobrol apa hari ini?'][Math.floor(Math.random()*3)];
+ else if(/gimana kabar|apa kabar|kabarmu/.test(q))a='Kabarku baik-baik saja! Terima kasih sudah bertanya. Kalau kamu bagaimana hari ini?';
+ else if(/siapa kamu|kamu siapa|tentang kamu/.test(q))a='Aku IRIS, Intelligent Real-time Interactive System. Aku asisten virtual prototype yang bisa ngobrol ringan dan membantu lewat fitur lokal. Saat ini aku berjalan tanpa AI cloud atau API.';
+ else if(/nama aku siapa|siapa namaku|ingat nama/.test(q))a=rememberedName?'Namamu '+rememberedName+'. Aku mengingatnya selama halaman ini terbuka.':'Kamu belum memberi tahu namamu. Coba bilang: namaku [nama].';
+ else if(/jam berapa|pukul berapa|jam|waktu sekarang/.test(q))a='Sekarang pukul '+new Date().toLocaleTimeString('id-ID')+'.';
+ else if(/tanggal berapa|hari apa|tanggal sekarang/.test(q))a='Hari ini '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.';
+ else if(/sedih|bad mood|galau/.test(q))a='Aku ikut prihatin kamu sedang merasa begitu. Kalau mau, ceritakan pelan-pelan. Aku akan menemanimu.';
+ else if(/senang|bahagia|happy/.test(q))a='Wah, aku ikut senang mendengarnya! Semoga hal baik itu terus berlanjut. ✨';
+ else if(/capek|lelah|pusing/.test(q))a='Sepertinya kamu butuh jeda sebentar. Coba istirahat dan tarik napas pelan-pelan, ya.';
+ else if(/terima kasih|makasih|thanks/.test(q))a='Sama-sama! Senang bisa membantu. 😊';
+ else if(/maaf|sorry/.test(q))a='Tidak apa-apa, kok. Kita baik-baik saja. 😊';
+ else if(/lelucon|joke|tebak tebakan|humor/.test(q))a='Kenapa komputer suka kedinginan? Karena kebanyakan Windows! 😄';
+ else if(/apa yang bisa kamu lakukan|bisa apa|fitur|bantuan|help/.test(q))a='Aku bisa ngobrol ringan, merespons sapaan, mengingat nama selama sesi ini, memberi tahu waktu dan tanggal, membacakan jawaban, menerima perintah suara, dan membuka kamera.';
+ else if(/kamera|foto|vision/.test(q))a='Modul kamera tersedia. Tekan OPEN CAMERA dan izinkan akses kamera.';
+ else if(/cuaca|berita|internet|google|youtube/.test(q))a='Untuk informasi langsung seperti cuaca atau berita terbaru, aku perlu koneksi internet. Versi percakapan ini berjalan offline.';
+ else if(/kamu pintar|hebat|keren/.test(q))a='Terima kasih! Aku masih prototype, tapi aku akan berusaha membantu sebaik mungkin. ✨';
+ else if(/selamat pagi/.test(q))a='Selamat pagi! Semoga harimu dimulai dengan semangat yang baik. ☀️';
+ else if(/selamat malam/.test(q))a='Selamat malam! Semoga kamu bisa beristirahat dengan nyaman. 🌙';
+ else if(/selamat siang/.test(q))a='Selamat siang! Jangan lupa istirahat dan minum air, ya.';
+ else a='Aku belum punya pola jawaban untuk pertanyaan itu. Aku masih asisten offline sederhana. Coba tanyakan tentang kabar, nama, waktu, tanggal, fitur IRIS, atau obrolan ringan.';
+ lastReply=a;addMsg('IRIS',a);if(active)speak(a);
 }
-function sendMessage(text){const value=(text||"").trim();if(!value)return;addMsg("KAMU",value);$("userInput").value="";const answer=localReply(value);setTimeout(()=>{addMsg("IRIS",answer);if(window.__irisVoiceReply)speak(answer)},220)}
-$("chatForm").addEventListener("submit",e=>{e.preventDefault();sendMessage($("userInput").value)});
-$("clearBtn").onclick=()=>{$("messages").innerHTML="";addMsg("IRIS","Chat dibersihkan. Aku masih di sini. 😊"};
-$("repeatBtn").onclick=()=>speak(lastReply);
-$("voiceBtn").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addMsg("IRIS","Fitur pengenalan suara belum didukung browser ini. Kamu tetap bisa mengetik pesan.");return}const rec=new SR();rec.lang="id-ID";rec.interimResults=false;rec.onstart=()=>$("voiceBtn").textContent="🎙 Mendengarkan...";rec.onend=()=>$("voiceBtn").textContent="🎙 Mulai bicara";rec.onerror=()=>addMsg("IRIS","Aku tidak menangkap suaramu. Coba lagi atau ketik pesan.");rec.onresult=e=>sendMessage(e.results[0][0].transcript);rec.start()};
-$("cameraBtn").onclick=async()=>{try{if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;$("camera").style.display="none";$("cameraBtn").textContent="📷 Buka kamera";return}cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});$("camera").srcObject=cameraStream;$("camera").style.display="block";$("cameraBtn").textContent="Tutup kamera"}catch(e){addMsg("IRIS","Kamera tidak bisa dibuka. Pastikan izin kamera diberikan dan halaman menggunakan HTTPS.")}};
-function tick(){const d=new Date();$("clock").textContent=d.toLocaleTimeString("id-ID");$("date").textContent=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}tick();setInterval(tick,1000);
+$('activate').onclick=()=>{active=!active;$('greeting').textContent=active?'IRIS ONLINE':'SYSTEM STANDBY';$('state').textContent=active?'Sistem aktif':'Menunggu aktivasi';$('sysstatus').textContent=active?'ONLINE':'STANDBY';$('dot').style.background=active?'#39e89a':'#f0b84b';$('activate').textContent=active?'DEACTIVATE IRIS':'ACTIVATE IRIS';if(active){addMsg('IRIS','Sistem berhasil diaktifkan. Selamat datang.');speak('IRIS online. Selamat datang.');}else{speechSynthesis?.cancel();addMsg('IRIS','Sistem masuk mode standby.');}};
+function sendMessage(){const input=$('chatInput');const message=input.value.trim();if(!message)return;addMsg('YOU',message);input.value='';reply(message);}
+$('send').onclick=sendMessage;
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
+$('repeat').onclick=()=>speak(lastReply);
+$('listen').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addMsg('IRIS','Pengenalan suara tidak tersedia di browser ini. Coba Chrome terbaru.');return;}const r=new SR();r.lang='id-ID';r.interimResults=false;r.onstart=()=>$('voiceState').textContent='Listening...';r.onresult=e=>{$('chatInput').value=e.results[0][0].transcript;sendMessage();};r.onerror=()=>{$('voiceState').textContent='Voice module · Ready';addMsg('IRIS','Mikrofon tidak dapat digunakan. Periksa izin browser.');};r.onend=()=>$('voiceState').textContent='Female voice · Ready';r.start();};
+$('camOn').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Kamera memerlukan HTTPS atau localhost.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('camera').srcObject=stream;$('camera').style.display='block';$('cameraHint').textContent='Kamera aktif. Video hanya ditampilkan di perangkat ini; belum dianalisis AI.';}catch(e){$('cameraHint').textContent='Kamera gagal dibuka: '+e.message+' Pastikan situs memakai HTTPS dan izin kamera diberikan.';}};
+$('camOff').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('camera').srcObject=null;$('camera').style.display='none';$('cameraHint').textContent='Kamera dimatikan.';};
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('id-ID');$('date').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('net').textContent=navigator.onLine?'ONLINE':'OFFLINE';}
+setInterval(tick,1000);tick();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
